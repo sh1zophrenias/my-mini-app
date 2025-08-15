@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Моё Мини-Приложение</title>
+    <!-- Подключаем SDK Telegram (обязательно для интеграции) -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <!-- Подключаем наш JS-файл -->
+    <script src="script.js" defer></script>
+    <!-- Простой стиль (можно изменить) -->
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 20px;
+            background: #f0f0f0;
+            color: #333;
+        }
+        h1 { color: #0088cc; }
+        button {
+            padding: 10px 20px;
+            background: #0088cc;
+            color: white;
+            border: none;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        button:hover { background: #0077aa; }
+    </style>
+</head>
+<body>
+    <h1>Привет из Мини-App!</h1>
+    <p>Твой Telegram ID: <span id="user-id">Загрузка...</span></p>
+    <button id="close-btn">Закрыть приложение</button>
+</body>
+</html>

@@ -3,35 +3,87 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Моё Мини-Приложение</title>
-    <!-- Подключаем SDK Telegram (обязательно для интеграции) -->
+    <title>Коллекция Машин</title>
+    <!-- Telegram Web App SDK -->
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
-    <!-- Подключаем наш JS-файл -->
+    <!-- Наш JS -->
     <script src="script.js" defer></script>
-    <!-- Простой стиль (можно изменить) -->
+    <!-- Стили в стиле Telegram (динамические цвета) -->
     <style>
         body {
-            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, Arial, sans-serif; /* Шрифт как в TG */
+            color: var(--text-color); /* Динамический цвет текста из TG */
+            background-color: var(--bg-color); /* Фон как в TG */
+            overflow-y: auto; /* Прокрутка как в чате */
+        }
+        .header {
+            background-color: var(--secondary-bg-color); /* Вторичный фон */
+            padding: 15px;
             text-align: center;
-            padding: 20px;
-            background: #f0f0f0;
-            color: #333;
+            font-size: 18px;
+            font-weight: bold;
+            border-bottom: 1px solid var(--hint-color); /* Граница как в TG */
         }
-        h1 { color: #0088cc; }
-        button {
-            padding: 10px 20px;
-            background: #0088cc;
-            color: white;
+        .collection-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); /* Grid как в галерее TG */
+            gap: 10px;
+            padding: 15px;
+        }
+        .card {
+            background-color: var(--secondary-bg-color); /* Фон карточки как сообщение в TG */
+            border-radius: 10px; /* Закругления как в TG */
+            overflow: hidden;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1); /* Лёгкая тень */
+            text-align: center;
+            cursor: pointer; /* Кликабельно */
+        }
+        .card img {
+            width: 100%;
+            height: 100px;
+            object-fit: cover; /* Изображение как в превью TG */
+        }
+        .card-title {
+            font-size: 14px;
+            font-weight: bold;
+            padding: 5px;
+        }
+        .card-desc {
+            font-size: 12px;
+            color: var(--hint-color); /* Подсказочный цвет */
+            padding: 0 5px 10px;
+        }
+        .rarity {
+            font-size: 10px;
+            color: var(--button-text-color);
+            background-color: var(--button-color); /* Цвет редкости как кнопка */
+            display: inline-block;
+            padding: 2px 6px;
+            border-radius: 5px;
+            margin-bottom: 5px;
+        }
+        .button {
+            background-color: var(--button-color); /* Кнопка в стиле TG */
+            color: var(--button-text-color);
             border: none;
+            padding: 10px;
+            border-radius: 5px;
             cursor: pointer;
-            margin-top: 20px;
+            font-size: 14px;
+            margin: 10px;
+            width: calc(100% - 20px);
         }
-        button:hover { background: #0077aa; }
+        .button:hover {
+            background-color: var(--link-color); /* Hover как в TG */
+        }
     </style>
 </head>
 <body>
-    <h1>Привет из Мини-App!</h1>
-    <p>Твой Telegram ID: <span id="user-id">Загрузка...</span></p>
-    <button id="close-btn">Закрыть приложение</button>
+    <div class="header">Твоя Коллекция Машин</div>
+    <div class="collection-grid" id="collection"></div>
+    <button class="button" id="get-new-card">Получить новую карточку</button>
+    <button class="button" id="close-btn">Закрыть</button>
 </body>
 </html>
